@@ -1,0 +1,238 @@
+:root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273449;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-strong: #0ea5e9;
+    --danger: #f87171;
+    --success: #4ade80;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+.app {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+.app__header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.app__header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.app__subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.todo-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.todo-form input {
+    flex: 1 1 160px;
+    padding: 0.7rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.todo-form input:focus,
+.todo-form button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+button {
+    cursor: pointer;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.todo-form button {
+    padding: 0.7rem 1.25rem;
+    background: var(--accent-strong);
+    color: #06283d;
+    font-weight: 600;
+}
+
+.todo-form button:hover {
+    background: var(--accent);
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.filters {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.filter {
+    padding: 0.4rem 0.8rem;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.filter:hover {
+    color: var(--text);
+}
+
+.filter.is-active {
+    background: var(--surface-2);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.count {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.message {
+    margin: 0 0 1rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    background: rgba(248, 113, 113, 0.15);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    font-size: 0.88rem;
+}
+
+.todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.todo {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.todo__checkbox {
+    margin-top: 0.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--success);
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.todo__body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.todo__title {
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.todo__desc {
+    color: var(--muted);
+    font-size: 0.85rem;
+    word-break: break-word;
+}
+
+.todo__meta {
+    color: var(--muted);
+    font-size: 0.72rem;
+    margin-top: 0.3rem;
+}
+
+.todo.is-completed .todo__title {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.todo__actions {
+    display: flex;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+}
+
+.todo__btn {
+    padding: 0.35rem 0.6rem;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+}
+
+.todo__btn:hover {
+    border-color: var(--accent);
+}
+
+.todo__btn--delete:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem 0;
+}
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.edit-form input {
+    padding: 0.5rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.edit-form__actions {
+    display: flex;
+    gap: 0.4rem;
+}
